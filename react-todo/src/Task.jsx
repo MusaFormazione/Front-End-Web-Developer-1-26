@@ -1,9 +1,11 @@
+import classes from './task.module.css';
+
 function Task({testo}) {
   return (
     <div className='task'>
       <div>
         <input type="checkbox" name="" id="" />
-        <span>{testo}</span>
+        <span className={classes.title}>{testo}</span>
       </div>
       <div>
         <button>Modifica</button>
