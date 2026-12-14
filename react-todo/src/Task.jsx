@@ -1,6 +1,11 @@
 import classes from './task.module.css';
 
-function Task({testo}) {
+function Task({testo, elimina}) {
+
+  // function handleDelete(testo) {
+  //   elimina(testo)
+  // }
+
   return (
     <div className='task'>
       <div>
@@ -9,7 +14,7 @@ function Task({testo}) {
       </div>
       <div>
         <button>Modifica</button>
-        <button>Elimina</button>
+        <button onClick={() => elimina(testo)}>Elimina</button>
       </div>
     </div>
   )  
