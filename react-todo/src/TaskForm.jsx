@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
-function TaskForm() {
-  console.log('ciao!!!')
-  const [nome, setNome ] = useState("Davide");
+function TaskForm({aggiungi}) {
+  // console.log('ciao!!!')
+  const riferimentoInput = useRef(null);
+
   function handleClick() {
-    
+    console.log(riferimentoInput.current.value);
+    aggiungi(riferimentoInput.current.value);
   }
+
+  // const [nome, setNome ] = useState("Davide");
   // function handleChange(nuovoNome) {
   //   console.log(nuovoNome)
   //   setNome(nuovoNome)
@@ -13,15 +17,16 @@ function TaskForm() {
   
   return (
     <div>
-      <span>Scrivi il tuo nome:</span>
+      <span>Scrivi un task:</span>
       <input 
-        value={nome}
-        onChange={(evento) => setNome(evento.target.value)} 
+        // value={nome}
+        // onChange={(evento) => setNome(evento.target.value)} 
+        ref={riferimentoInput}
         type="text" 
         placeholder="studia HTML..."
       />
       <button onClick={() => handleClick()}>Aggiungi task</button>
-      <p>Ciao {nome}</p>
+      {/* <p>Ciao {nome}</p> */}
     </div>
   ) 
 }

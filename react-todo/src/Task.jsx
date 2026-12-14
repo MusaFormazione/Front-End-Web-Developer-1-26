@@ -1,6 +1,6 @@
 import classes from './task.module.css';
 
-function Task({testo, elimina}) {
+function Task({dettagliTask, elimina, toggle}) {
 
   // function handleDelete(testo) {
   //   elimina(testo)
@@ -9,12 +9,15 @@ function Task({testo, elimina}) {
   return (
     <div className='task'>
       <div>
-        <input type="checkbox" name="" id="" />
-        <span className={classes.title}>{testo}</span>
+        <p>{dettagliTask.completato ? "Completato" : "Non completato"}</p>
+        <input type="checkbox" defaultChecked={dettagliTask.completato} onChange={() => toggle(dettagliTask.id)}/>
+        <span className={`${classes.title} ${dettagliTask.completato ? classes.completed : ''}`}>
+          {dettagliTask.nome}
+        </span>
       </div>
       <div>
         <button>Modifica</button>
-        <button onClick={() => elimina(testo)}>Elimina</button>
+        <button onClick={() => elimina(dettagliTask.id)}>Elimina</button>
       </div>
     </div>
   )  
