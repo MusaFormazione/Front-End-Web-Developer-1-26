@@ -1,15 +1,12 @@
 import classes from './task.module.css';
 
+// componente per visualizzare un singolo task nella lista
+// riceve i dettagli del task, una funzione per eliminarlo e una funzione per togglarne lo stato completato come props
 function Task({dettagliTask, elimina, toggle}) {
-
-  // function handleDelete(testo) {
-  //   elimina(testo)
-  // }
 
   return (
     <div className='task'>
       <div>
-        <p>{dettagliTask.completato ? "Completato" : "Non completato"}</p>
         <input type="checkbox" defaultChecked={dettagliTask.completato} onChange={() => toggle(dettagliTask.id)}/>
         <span className={`${classes.title} ${dettagliTask.completato ? classes.completed : ''}`}>
           {dettagliTask.nome}

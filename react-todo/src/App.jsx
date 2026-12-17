@@ -1,23 +1,46 @@
-import { useState } from 'react';
-import './App.css'
-import Task from './Task';
-import TaskCounter from './TaskCounter';
-import TaskContainer from './TaskContainer';
-import TaskForm from './TaskForm';
+import { useState, useEffect } from 'react';
 import { nanoid } from "nanoid";
+import './App.css'
+import Task from './components/Task';
+import TaskCounter from './components/TaskCounter';
+import TaskContainer from './components/TaskContainer';
+import TaskForm from './components/TaskForm';
+import Filters from './components/Filters';
+import TextFilter from './components/TextFilter';
 
-const taskIniziali = [{id: "task-001", nome: "Studia React", completato: false}, {id: "task-002", nome: "Studia CSS", completato: true}];
 
-function App() {
+// App riceve i task iniziali come prop
+function App({taskIniziali}) {
+  // ci servono 3 stati: elenco dei task, tipo di filtro (per i pulsanti) e testo del filtro
   const [tasks, setTasks] = useState(taskIniziali);
+  const [tipoFiltro, setTipoFiltro] = useState("tutti");
+  const [testoFiltro, setTestoFiltro] = useState("");
 
-  const taskList = tasks.map(task => <Task 
+  // ogni volta che tasks cambia, lo salviamo nel localStorage per avere i task persistenti anche dopo il refresh della pagina o la chiusura del browser
+  useEffect(() => {
+    localStorage.setItem("taskSalvati", JSON.stringify(tasks))
+  }, [tasks]);
+
+  // prima di renderizzare, filtriamo i task in base al tipo di filtro e al testo del filtro
+  let tasksFiltrati = tasks
+    .filter(task => {
+      if(tipoFiltro === "rimasti") return !task.completato;
+      if(tipoFiltro === "completati") return task.completato;
+      if(tipoFiltro === "tutti") return true;
+    })
+    .filter(task => {
+      return task.nome.toLowerCase().includes(testoFiltro.toLowerCase());
+    });
+
+  // creiamo la lista dei componenti Task da renderizzare
+  const taskList = tasksFiltrati.map(task => <Task 
       dettagliTask={task}  
       elimina={eliminaTask} 
       toggle={toggleTaskCompletato}
       key={task.id}
     />)
 
+  // funzione per aggiungere un nuovo task
   function aggiungiTask(testoTask) {
     const nuovoTask = {
       id: nanoid(),
@@ -27,6 +50,7 @@ function App() {
     setTasks([...tasks, nuovoTask]);
   }
 
+  // funzione per eliminare un task
   function eliminaTask(idTaskDaCancellare) {
     const taskRimanenti = tasks.filter(task => {
       if(task.id !== idTaskDaCancellare) {
@@ -36,26 +60,25 @@ function App() {
     setTasks(taskRimanenti);
   }
 
+  // funzione per cambiare lo stato di completamento di un task
   function toggleTaskCompletato(idTask) {
-    console.log(idTask);
-    // trova il task con questo id e aggiorna la sua proprietà "completato".
-    // se era false, portala a true.
-    // se era true, portala a false
-    // ricorda: devo passare una nuova copia dell'array!
-    // SUGGERIMENTO: il nuovo array avrà lo stesso numero di elementi, ma uno cambia...
+    const taskAggiornati = tasks.map(task => {
+      if(task.id === idTask) {
+        task.completato = !task.completato; // se era false, portala a true, se era true, portala a false.
+      }
+      return task
+    });
+    setTasks(taskAggiornati);
   }
-
-  // function eliminaTask(testoTask) {
-  //   const taskRimanenti = tasks.filter(task => task !== testoTask) // una copia di tasks, ma senza il primo elemento
-  //   setTasks(taskRimanenti);
-  // }
 
   return (
     <>
       <h1 className='title'>I miei task</h1>
       <main>
         <TaskForm aggiungi={aggiungiTask}/>
-        <TaskCounter numeroTask={tasks.length}/>
+        <Filters impostaFiltro={setTipoFiltro}/>
+        <TextFilter testo={testoFiltro} aggiornaTesto={setTestoFiltro}/>
+        <TaskCounter numeroTask={tasksFiltrati.length}/>
         <TaskContainer taskList={taskList}/>
       </main>
     </>
