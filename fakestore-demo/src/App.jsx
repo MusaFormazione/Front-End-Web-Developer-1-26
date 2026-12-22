@@ -4,7 +4,7 @@ import Products from './Products'
 function App() {
   return (
     <>
-      <Products elencoProdotti />     
+      <Products />     
     </>
   )
 }
