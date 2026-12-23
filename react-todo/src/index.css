@@ -28,3 +28,7 @@ section {
 .active {
   background-color: lightcoral;
 }
+.miaCard {
+  background-color: pink;
+  margin: 100px;
+}

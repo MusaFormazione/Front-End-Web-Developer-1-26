@@ -7,7 +7,8 @@ import TaskContainer from './components/TaskContainer';
 import TaskForm from './components/TaskForm';
 import Filters from './components/Filters';
 import TextFilter from './components/TextFilter';
-
+import Card from './studio/Card';
+import DettagliUtente from './studio/DettagliUtente';
 
 // App riceve i task iniziali come prop
 function App({taskIniziali}) {
@@ -91,6 +92,9 @@ function App({taskIniziali}) {
         <TextFilter testo={testoFiltro} aggiornaTesto={setTestoFiltro}/>
         <TaskCounter numeroTask={tasksFiltrati.length}/>
         <TaskContainer taskList={taskList}/>
+        <Card>
+          <DettagliUtente/>
+        </Card>
       </main>
     </>
   )
