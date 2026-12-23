@@ -25,3 +25,6 @@ section {
 .title {
   text-align: center;
 }
+.active {
+  background-color: lightcoral;
+}

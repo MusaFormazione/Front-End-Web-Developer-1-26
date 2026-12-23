@@ -37,6 +37,7 @@ function App({taskIniziali}) {
       dettagliTask={task}  
       elimina={eliminaTask} 
       toggle={toggleTaskCompletato}
+      modifica={modificaTask}
       key={task.id}
     />)
 
@@ -60,6 +61,16 @@ function App({taskIniziali}) {
     setTasks(taskRimanenti);
   }
 
+  function modificaTask(taskModificato) {
+    const taskAggiornati = tasks.map(taskOriginale => {
+      if(taskOriginale.id === taskModificato.id) {
+        return taskModificato
+      }
+      return taskOriginale;
+    })
+    setTasks(taskAggiornati)
+  }
+
   // funzione per cambiare lo stato di completamento di un task
   function toggleTaskCompletato(idTask) {
     const taskAggiornati = tasks.map(task => {
@@ -76,7 +87,7 @@ function App({taskIniziali}) {
       <h1 className='title'>I miei task</h1>
       <main>
         <TaskForm aggiungi={aggiungiTask}/>
-        <Filters impostaFiltro={setTipoFiltro}/>
+        <Filters impostaFiltro={setTipoFiltro} filtroAttuale={tipoFiltro}/>
         <TextFilter testo={testoFiltro} aggiornaTesto={setTestoFiltro}/>
         <TaskCounter numeroTask={tasksFiltrati.length}/>
         <TaskContainer taskList={taskList}/>
