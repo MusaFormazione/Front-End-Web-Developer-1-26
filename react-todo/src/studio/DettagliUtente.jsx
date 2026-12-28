@@ -1,8 +1,7 @@
-import UtenteContext from "./utenteContext"
-import { useContext } from "react"
+import {useUtente} from "./utenteContext"
 
 export default function DettagliUtente() {
-  const {ruolo, setRuolo} = useContext(UtenteContext);
+  const {ruolo, setRuolo} = useUtente();
 
   return (
     <div>

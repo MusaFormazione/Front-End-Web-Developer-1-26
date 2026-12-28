@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react';
 import { nanoid } from "nanoid";
 import './App.css'
 import Task from './components/Task';
-import TaskCounter from './components/TaskCounter';
 import TaskContainer from './components/TaskContainer';
 import TaskForm from './components/TaskForm';
 import Filters from './components/Filters';
 import TextFilter from './components/TextFilter';
 import Card from './studio/Card';
 import DettagliUtente from './studio/DettagliUtente';
+import PulsanteUtente from './studio/PulsanteUtente';
 
 // App riceve i task iniziali come prop
 function App({taskIniziali}) {
@@ -33,14 +33,7 @@ function App({taskIniziali}) {
       return task.nome.toLowerCase().includes(testoFiltro.toLowerCase());
     });
 
-  // creiamo la lista dei componenti Task da renderizzare
-  const taskList = tasksFiltrati.map(task => <Task 
-      dettagliTask={task}  
-      elimina={eliminaTask} 
-      toggle={toggleTaskCompletato}
-      modifica={modificaTask}
-      key={task.id}
-    />)
+
 
   // funzione per aggiungere un nuovo task
   function aggiungiTask(testoTask) {
@@ -90,11 +83,12 @@ function App({taskIniziali}) {
         <TaskForm aggiungi={aggiungiTask}/>
         <Filters impostaFiltro={setTipoFiltro} filtroAttuale={tipoFiltro}/>
         <TextFilter testo={testoFiltro} aggiornaTesto={setTestoFiltro}/>
-        <TaskCounter numeroTask={tasksFiltrati.length}/>
-        <TaskContainer taskList={taskList}/>
+        
+        <TaskContainer taskList={tasksFiltrati} elimina={eliminaTask} modifica={modificaTask} toggle={toggleTaskCompletato}/>
         <Card>
           <DettagliUtente/>
         </Card>
+        <PulsanteUtente/>
       </main>
     </>
   )
