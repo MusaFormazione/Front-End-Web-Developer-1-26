@@ -3,14 +3,11 @@ import Task from "./Task"
 
 // componente per visualizzare la lista dei task
 // riceve un array di task come prop "taskList"
-function TaskContainer({taskList, elimina, toggle, modifica}) {
+function TaskContainer({taskList}) {
 
   // creiamo la lista dei componenti Task da renderizzare
   const tasks = taskList.map(task => <Task 
       dettagliTask={task}  
-      elimina={elimina} 
-      toggle={toggle}
-      modifica={modifica}
       key={task.id}
     />)
 

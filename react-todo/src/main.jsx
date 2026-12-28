@@ -6,8 +6,8 @@ import Uncontrolled from './studio/Uncontrolled.jsx'
 import Controlled from './studio/Controlled.jsx'
 import Effect from './studio/Effect.jsx'
 import Card from './studio/Card.jsx'
-// prendiamo i task salvati nel localStorage, oppure inizializziamo un array vuoto se non ci sono task salvati
-const taskSalvati = JSON.parse(localStorage.getItem("taskSalvati")) || [];
+// importiamo i provider necessari per il contesto dell'applicazione
+import { TaskProvider } from './components/TasksContext.jsx'
 import UtenteProvider from './studio/UtenteProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -25,8 +25,10 @@ createRoot(document.getElementById('root')).render(
     <Card>
       <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1csGB3OSm8uPZ1ju77rgYACS7HWHcIYH5GP0FbIQHFw&s=10'/>
     </Card> */}
-    <UtenteProvider>
-      <App taskIniziali={taskSalvati} />
-    </UtenteProvider>
+    <TaskProvider>
+      <UtenteProvider>
+        <App />
+      </UtenteProvider>
+    </TaskProvider>
   </StrictMode>,
 )

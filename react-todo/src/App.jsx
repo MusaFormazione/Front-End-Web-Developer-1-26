@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useReducer, useContext } from 'react';
 import { nanoid } from "nanoid";
 import './App.css'
 import Task from './components/Task';
@@ -9,13 +9,15 @@ import TextFilter from './components/TextFilter';
 import Card from './studio/Card';
 import DettagliUtente from './studio/DettagliUtente';
 import PulsanteUtente from './studio/PulsanteUtente';
+import { useTasks } from './components/TasksContext'; 
 
 // App riceve i task iniziali come prop
-function App({taskIniziali}) {
+function App() {
   // ci servono 3 stati: elenco dei task, tipo di filtro (per i pulsanti) e testo del filtro
-  const [tasks, setTasks] = useState(taskIniziali);
   const [tipoFiltro, setTipoFiltro] = useState("tutti");
   const [testoFiltro, setTestoFiltro] = useState("");
+  
+  const tasks = useTasks();
 
   // ogni volta che tasks cambia, lo salviamo nel localStorage per avere i task persistenti anche dopo il refresh della pagina o la chiusura del browser
   useEffect(() => {
@@ -35,56 +37,15 @@ function App({taskIniziali}) {
 
 
 
-  // funzione per aggiungere un nuovo task
-  function aggiungiTask(testoTask) {
-    const nuovoTask = {
-      id: nanoid(),
-      nome: testoTask,
-      completato: false
-    }
-    setTasks([...tasks, nuovoTask]);
-  }
-
-  // funzione per eliminare un task
-  function eliminaTask(idTaskDaCancellare) {
-    const taskRimanenti = tasks.filter(task => {
-      if(task.id !== idTaskDaCancellare) {
-        return task
-      }
-    }) // una copia di tasks, ma senza il primo elemento
-    setTasks(taskRimanenti);
-  }
-
-  function modificaTask(taskModificato) {
-    const taskAggiornati = tasks.map(taskOriginale => {
-      if(taskOriginale.id === taskModificato.id) {
-        return taskModificato
-      }
-      return taskOriginale;
-    })
-    setTasks(taskAggiornati)
-  }
-
-  // funzione per cambiare lo stato di completamento di un task
-  function toggleTaskCompletato(idTask) {
-    const taskAggiornati = tasks.map(task => {
-      if(task.id === idTask) {
-        task.completato = !task.completato; // se era false, portala a true, se era true, portala a false.
-      }
-      return task
-    });
-    setTasks(taskAggiornati);
-  }
-
   return (
     <>
       <h1 className='title'>I miei task</h1>
       <main>
-        <TaskForm aggiungi={aggiungiTask}/>
+        <TaskForm/>
         <Filters impostaFiltro={setTipoFiltro} filtroAttuale={tipoFiltro}/>
         <TextFilter testo={testoFiltro} aggiornaTesto={setTestoFiltro}/>
         
-        <TaskContainer taskList={tasksFiltrati} elimina={eliminaTask} modifica={modificaTask} toggle={toggleTaskCompletato}/>
+        <TaskContainer taskList={tasksFiltrati}/>
         <Card>
           <DettagliUtente/>
         </Card>
