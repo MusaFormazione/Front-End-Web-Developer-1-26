@@ -1,11 +1,19 @@
-function Filters({impostaFiltro, filtroAttuale}) {
-  // componente per filtrare gli elementi della lista in base al loro stato
-  // riceve una funzione "impostaFiltro" come prop per aggiornare il filtro corrente
+import { FILTERS_ACTIONS } from "./filtersActions";
+import { useFilters, useFiltersDispatch } from "./FiltersContext";
+
+function Filters() {
+  const {tipoFiltro} = useFilters();
+  const dispatch = useFiltersDispatch();
+
+  function impostaFiltro(testoFiltro) {
+    dispatch({type: FILTERS_ACTIONS.IMPOSTA_TIPO_FILTRO, payload: testoFiltro})
+  }
+
   return (
     <div>
-      <button className={filtroAttuale === "tutti" ? 'active' : ''} onClick={() => impostaFiltro("tutti")}>Tutti</button>
-      <button className={filtroAttuale === "rimasti" ? 'active' : ''} onClick={() => impostaFiltro("rimasti")}>Rimasti</button>
-      <button className={filtroAttuale === "completati" ? 'active' : ''} onClick={() => impostaFiltro("completati")}>Completati</button>
+      <button className={tipoFiltro === "tutti" ? 'active' : ''} onClick={() => impostaFiltro("tutti")}>Tutti</button>
+      <button className={tipoFiltro === "rimasti" ? 'active' : ''} onClick={() => impostaFiltro("rimasti")}>Rimasti</button>
+      <button className={tipoFiltro === "completati" ? 'active' : ''} onClick={() => impostaFiltro("completati")}>Completati</button>
     </div>
   )
 }

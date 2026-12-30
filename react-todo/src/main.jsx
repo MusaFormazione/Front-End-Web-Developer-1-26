@@ -9,6 +9,7 @@ import Card from './studio/Card.jsx'
 // importiamo i provider necessari per il contesto dell'applicazione
 import { TaskProvider } from './components/TasksContext.jsx'
 import UtenteProvider from './studio/UtenteProvider.jsx'
+import { FiltersProvider } from './components/FiltersContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -26,9 +27,11 @@ createRoot(document.getElementById('root')).render(
       <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1csGB3OSm8uPZ1ju77rgYACS7HWHcIYH5GP0FbIQHFw&s=10'/>
     </Card> */}
     <TaskProvider>
-      <UtenteProvider>
-        <App />
-      </UtenteProvider>
+      <FiltersProvider>
+        <UtenteProvider>
+          <App />
+        </UtenteProvider>
+      </FiltersProvider>
     </TaskProvider>
   </StrictMode>,
 )

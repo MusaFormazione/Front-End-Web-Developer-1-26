@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useTasksDispatch } from "./TasksContext";
+import { TASK_ACTIONS } from "./tasksActions";
 
 function TaskForm() {
   // con useRef possiamo ottenere direttamente il valore dell'input senza causare re-render
@@ -16,7 +17,7 @@ function TaskForm() {
 
   function handleAggiuntaTask() {
     // aggiungiamo il task al contesto tramite il dispatch
-    dispatch({type: "aggiungi", payload: riferimentoInput.current.value});
+    dispatch({type: TASK_ACTIONS.AGGIUNGI, payload: riferimentoInput.current.value});
     // svuotiamo l'input
     riferimentoInput.current.value = "";
     // mettiamo il focus per scrivere direttamente nell'input

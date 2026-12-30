@@ -1,6 +1,6 @@
 import { createContext, useReducer, useContext } from "react"
 import tasksReducer from "./tasksReducer";
-
+import { useFilters } from "./FiltersContext";
 // creiamo due contesti: uno per i task e uno per il dispatch delle azioni
 const TasksContext = createContext(null);
 const TasksDispatchContext = createContext(null);
@@ -30,4 +30,19 @@ export function useTasks() {
 // hook personalizzato per accedere al dispatch delle azioni sui task dal contesto
 export function useTasksDispatch() {
   return useContext(TasksDispatchContext);
+}
+export function useFilteredTasks() {
+  const tasks = useTasks();
+  const {tipoFiltro, testoFiltro} = useFilters();
+
+  let tasksFiltrati = tasks
+    .filter(task => {
+      if(tipoFiltro === "rimasti") return !task.completato;
+      if(tipoFiltro === "completati") return task.completato;
+      if(tipoFiltro === "tutti") return true;
+    })
+    .filter(task => {
+      return task.nome.toLowerCase().includes(testoFiltro.toLowerCase());
+    });
+    return tasksFiltrati;
 }

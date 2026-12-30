@@ -1,10 +1,10 @@
 import TaskCounter from "./TaskCounter"
 import Task from "./Task"
-
+import { useFilteredTasks } from "./TasksContext"
 // componente per visualizzare la lista dei task
 // riceve un array di task come prop "taskList"
-function TaskContainer({taskList}) {
-
+function TaskContainer() {
+  const taskList = useFilteredTasks();
   // creiamo la lista dei componenti Task da renderizzare
   const tasks = taskList.map(task => <Task 
       dettagliTask={task}  
