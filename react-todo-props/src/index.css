@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: lightblue;
+}
+
+
+main {
+  background-color: white;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 50px;
+}
+section {
+  background-color: darkcyan;
+  padding: 25px;
+}
+.task {
+  display: flex;
+  justify-content: space-between;
+  background-color: darkgreen;
+  margin: 10px 0;
+  padding: 10px;
+  color: white;
+}
+.title {
+  text-align: center;
+}
+.active {
+  background-color: lightcoral;
+}

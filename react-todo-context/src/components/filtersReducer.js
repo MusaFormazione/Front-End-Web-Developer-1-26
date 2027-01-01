@@ -1,5 +1,6 @@
 import { FILTERS_ACTIONS } from "./filtersActions";
 
+// reducer per gestire lo stato dei filtri dei task: tipoFiltro e testoFiltro
 export default function filtersReducer(filters, action) {
   switch(action.type) {
     case FILTERS_ACTIONS.IMPOSTA_TIPO_FILTRO:

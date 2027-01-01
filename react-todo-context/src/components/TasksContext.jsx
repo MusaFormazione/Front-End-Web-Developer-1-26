@@ -31,10 +31,14 @@ export function useTasks() {
 export function useTasksDispatch() {
   return useContext(TasksDispatchContext);
 }
+// Hook personalizzato per ottenere i task filtrati in base ai filtri correnti
 export function useFilteredTasks() {
+  // otteniamo i task
   const tasks = useTasks();
+  // otteniamo i filtri correnti
   const {tipoFiltro, testoFiltro} = useFilters();
 
+  // filtriamo i task in base ai filtri correnti
   let tasksFiltrati = tasks
     .filter(task => {
       if(tipoFiltro === "rimasti") return !task.completato;
@@ -44,5 +48,6 @@ export function useFilteredTasks() {
     .filter(task => {
       return task.nome.toLowerCase().includes(testoFiltro.toLowerCase());
     });
+  // restituiamo i task filtrati
     return tasksFiltrati;
 }

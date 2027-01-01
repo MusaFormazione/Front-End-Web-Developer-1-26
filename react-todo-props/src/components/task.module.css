@@ -1,0 +1,9 @@
+.test {
+  color: red;
+}
+.title {
+  color: white;
+}
+.completed {
+  text-decoration: line-through;
+}

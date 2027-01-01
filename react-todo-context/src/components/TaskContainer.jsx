@@ -4,6 +4,7 @@ import { useFilteredTasks } from "./TasksContext"
 // componente per visualizzare la lista dei task
 // riceve un array di task come prop "taskList"
 function TaskContainer() {
+  // otteniamo la lista dei task filtrati dal contesto
   const taskList = useFilteredTasks();
   // creiamo la lista dei componenti Task da renderizzare
   const tasks = taskList.map(task => <Task 

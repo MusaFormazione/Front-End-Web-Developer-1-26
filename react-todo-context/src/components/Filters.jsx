@@ -1,6 +1,7 @@
 import { FILTERS_ACTIONS } from "./filtersActions";
 import { useFilters, useFiltersDispatch } from "./FiltersContext";
 
+// componente per gestire i filtri dei task: nessuna prop, utilizza il contesto dei filtri
 function Filters() {
   const {tipoFiltro} = useFilters();
   const dispatch = useFiltersDispatch();
